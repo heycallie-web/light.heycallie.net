@@ -3,28 +3,7 @@
   <head>
     <title>Welcome!</title>
     <!-- <link rel="icon" href="start2.png" /> -->
-    <script>
-      // window.onload = alert(
-      //   "Make sure autoplay is allowed and you're in fullscreen!",
-      // );
 
-      function openSettings() {
-        if (localStorage.getItem("manSwitch") === "true") {
-          document.getElementById("manSwitch").checked = true;
-        }
-        document.getElementById("settingsWindow").style.display = "";
-      }
-
-      function saveSettings() {
-        if (document.getElementById("manSwitch").checked) {
-          localStorage.setItem("manSwitch", "true");
-        } else {
-          localStorage.setItem("manSwitch", "false");
-        }
-
-        document.getElementById("settingsWindow").style.display = "none";
-      }
-    </script>
     <!-- creds:
 https://web.archive.org/web/20010404075543/http://www.geocities.com/MadisonAvenue/8855/karpan.gif
 teto things from decoyman's patreon
@@ -62,7 +41,7 @@ obviously decoyman themselves
     </style>
   </head>
   <body>
-    <audio src="blank.mp3" autoplay loop></audio>
+    <audio src="blank.mp3" autoplay loop id="audio"></audio>
     <!-- makes it so the page requests autoplay perms -->
 
     <div
@@ -172,6 +151,7 @@ obviously decoyman themselves
         left: 31%;
       "
     ></div>
+
     <!-- SIDES SWITCH -->
     <div
       id="rightside"
@@ -267,5 +247,30 @@ obviously decoyman themselves
         with Teto, the <i>virtual</i> utauloid," well... can't I have hobbies?
       </p>
     </div>
+
+    <script>
+      function openSettings() {
+        if (localStorage.getItem("manSwitch") === "true") {
+          document.getElementById("manSwitch").checked = true;
+        }
+        document.getElementById("settingsWindow").style.display = "";
+      }
+
+      function saveSettings() {
+        if (document.getElementById("manSwitch").checked) {
+          localStorage.setItem("manSwitch", "true");
+        } else {
+          localStorage.setItem("manSwitch", "false");
+        }
+
+        document.getElementById("settingsWindow").style.display = "none";
+      }
+
+      var audio = document.getElementById("audio");
+
+      if (navigator.getAutoplayPolicy(audio) == "allowed-muted") {
+        alert("Please enable autoplay!");
+      }
+    </script>
   </body>
 </html>

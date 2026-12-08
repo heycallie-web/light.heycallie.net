@@ -4,10 +4,11 @@
     <title>Verse 2</title>
     <style>
       html {
-        background-image: url("background.jpg");
+        background-image: url("../background.jpg");
         background-color: teal;
         font-family: "Times New Roman", Times, serif;
         font-size: 2.5vh;
+        overflow: hidden;
       }
 
       .border {
@@ -70,27 +71,28 @@
     <audio id="track" src="Verse2.mp3" autoplay></audio>
 
     <div id="leftfish">
-      <div style="top: 0px"></div>
-      <div style="top: calc(30vh)"></div>
-      <div style="top: calc(60vh)"></div>
-      <div style="top: calc(90vh)"></div>
+      <img src="fish-flip-up.gif" class="fish" style="top: 0px" />
+      <div class="fish" style="top: calc(30vh)"></div>
+      <div class="fish" style="top: calc(60vh)"></div>
+      <div class="fish" style="top: calc(90vh)"></div>
     </div>
     <div id="rightfish">
-      <div style="top: 0px"></div>
-      <div style="top: calc(30vh)"></div>
-      <div style="top: calc(60vh)"></div>
-      <div style="top: calc(90vh)"></div>
+      <div class="fish" style="top: 0px"></div>
+      <div class="fish" style="top: calc(30vh)"></div>
+      <div class="fish" style="top: calc(60vh)"></div>
+      <div class="fish" style="top: calc(90vh)"></div>
     </div>
 
-    <div class="border" style="margin-top: 45vh; width: 34vw">
-      <div class="inner-border" style="width: 31vw">
-        <h1>
-          <span id="1">It's </span>
-          <span id="2">awk</span><span id="3">ward </span>
-          <span id="4">to </span>
-          <span id="5">ad</span><span id="6">mit</span>
-        </h1>
-      </div>
+    <div
+      style="
+        display: flex;
+        width: 100vw;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+      "
+    >
+      <img src="fish-flip-up.gif" id="bigFish" style="height: 50vh" />
     </div>
 
     <script>
@@ -112,7 +114,19 @@
         });
       }
 
-      const events = [{ time: 0 + OFFSET, action: () => scrollTo(0, 0) }];
+      const events = [
+        {
+          time: 0 + OFFSET,
+          action: () => scrollTo(0, 0),
+        },
+        {
+          time: 2.0 + OFFSET,
+          action: () => {
+            document.getElementById("bigFish").src = "fish-flip-down.gif";
+            // right here, change all the images to flip
+          },
+        },
+      ];
 
       let index = 0;
 
