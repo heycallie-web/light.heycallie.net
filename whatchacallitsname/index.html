@@ -271,6 +271,10 @@ obviously decoyman themselves
       if (navigator.getAutoplayPolicy(audio) == "allowed-muted") {
         alert("Please enable autoplay!");
       }
+
+      if (!document.fullscreenElement) {
+        alert("Please enable fullscreen for the best experience!");
+      }
     </script>
   </body>
 </html>

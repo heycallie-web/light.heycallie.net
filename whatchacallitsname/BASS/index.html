@@ -1,68 +1,28 @@
 <!doctype html>
 <html>
   <head>
-    <title>Verse 2</title>
+    <title>BASS</title>
     <style>
-      html {
+      body {
         background-image: url("../background.jpg");
         background-color: teal;
         font-family: "Times New Roman", Times, serif;
         font-size: 2.5vh;
         overflow: hidden;
+        height: 100vh;
       }
 
-      .border {
-        display: block;
-        margin-left: auto;
-        margin-right: auto;
-        border-left: 1vh solid #b3b0b0;
-        border-top: 1vh solid #b3b0b0;
-        border-bottom: 1vh solid #474b4c;
-        border-right: 1vh solid #474b4c;
-        background-color: white;
-        height: 12vh;
-        width: 30vw;
-        text-align: center;
-        line-height: 9vh;
-        margin-top: 35vh;
-      }
-      .border h1 {
-        margin: 0px;
-        color: #d0ccc7;
-      }
-
-      /* color for unsung text: #D0CCC7 */
-      /* color for sung text: #35ceb9 */
-
-      .inner-border {
-        display: block;
-        margin-left: auto;
-        margin-right: auto;
-        border-left: 0.5vh solid #585835;
-        border-top: 0.5vh solid #585835;
-        border-bottom: 0.5vh solid #c9ccab;
-        border-right: 0.5vh solid #c9ccab;
-        height: 9vh;
-        width: 28vw;
-        margin-top: 1vh;
-      }
-
-      div#leftfish div {
-        height: 28vh;
-        width: 21vw;
-        background-image: url("fish-flip-up.gif");
-        background-repeat: no-repeat;
+      #leftfish {
         position: absolute;
         left: 0px;
+        width: 20vw;
       }
 
-      div#rightfish div {
-        height: 28vh;
-        width: 22vw;
-        background-image: url("fish-up.gif");
-        background-repeat: no-repeat;
+      #rightfish {
         position: absolute;
         right: 0px;
+        width: 20vw;
+        transform: scaleX(-1) translatex(-1vw);
       }
     </style>
   </head>
@@ -72,15 +32,15 @@
 
     <div id="leftfish">
       <img src="fish-flip-up.gif" class="fish" style="top: 0px" />
-      <div class="fish" style="top: calc(30vh)"></div>
-      <div class="fish" style="top: calc(60vh)"></div>
-      <div class="fish" style="top: calc(90vh)"></div>
+      <img src="fish-flip-up.gif" class="fish" style="top: calc(30vh)" />
+      <img src="fish-flip-up.gif" class="fish" style="top: calc(60vh)" />
+      <img src="fish-flip-up.gif" class="fish" style="top: calc(90vh)" />
     </div>
     <div id="rightfish">
-      <div class="fish" style="top: 0px"></div>
-      <div class="fish" style="top: calc(30vh)"></div>
-      <div class="fish" style="top: calc(60vh)"></div>
-      <div class="fish" style="top: calc(90vh)"></div>
+      <img src="fish-flip-up.gif" class="fish" fish="top: 0px" />
+      <img src="fish-flip-up.gif" class="fish" style="top: calc(30vh)" />
+      <img src="fish-flip-up.gif" class="fish" style="top: calc(60vh)" />
+      <img src="fish-flip-up.gif" class="fish" style="top: calc(90vh)" />
     </div>
 
     <div
@@ -92,7 +52,7 @@
         align-items: center;
       "
     >
-      <img src="fish-flip-up.gif" id="bigFish" style="height: 50vh" />
+      <img src="fish-flip-down.gif" id="bigFish" style="height: 50vh" />
     </div>
 
     <script>
@@ -122,8 +82,10 @@
         {
           time: 2.0 + OFFSET,
           action: () => {
-            document.getElementById("bigFish").src = "fish-flip-down.gif";
-            // right here, change all the images to flip
+            document.getElementById("bigFish").src = "fish-flip-up.gif";
+            document.querySelectorAll(".fish").forEach((fish) => {
+              fish.src = "fish-flip-down.gif";
+            });
           },
         },
       ];
