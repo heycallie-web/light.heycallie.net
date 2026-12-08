@@ -210,12 +210,6 @@
         });
       }
 
-      function fin() {
-        alert("finished, for now...");
-        // window.location.replace("/whatchacallitsname/BASS");
-        window.location.replace("/");
-      }
-
       const events = [
         { time: 0 + OFFSET, action: () => scrollTo(0, 0) },
 
@@ -279,7 +273,9 @@
 
         {
           time: 15.569 + OFFSET,
-          action: () => fin(),
+          action: () => {
+            window.location.replace("/whatchacallitsname/BASS");
+          },
         },
       ];
 
