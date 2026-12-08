@@ -493,13 +493,15 @@
           window.location = document.getElementById("addressBar").innerHTML;
         }
       }
+
       document
         .getElementById("addressBar")
         .addEventListener("keypress", logKey);
 
       function logKey(key) {
         if (key.code == "Enter") {
-          window.location = document.getElementById("addressBar").innerHTML;
+          window.location =
+            "https://" + document.getElementById("addressBar").innerHTML;
         }
       }
     </script>
