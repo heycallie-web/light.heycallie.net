@@ -272,7 +272,7 @@ obviously decoyman themselves
         alert("Please enable autoplay!");
       }
 
-      if (!document.fullscreenEnabled) {
+      if (window.innerHeight !== screen.height) {
         alert("Please enable fullscreen for the best experience!");
       }
     </script>
