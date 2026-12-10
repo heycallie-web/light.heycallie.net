@@ -2,13 +2,14 @@
 <html>
   <head>
     <title>The Playroom!</title>
-    <link rel="icon" href="../verse2/fishicon.gif" />
+    <link rel="icon" href="" />
     <style>
       body {
         display: flex;
         justify-content: center;
         align-items: center;
         color: #d0ccc7;
+        text-align: center;
       }
 
       #center {
@@ -19,17 +20,200 @@
         width: 50vw;
         height: 100vh;
         display: flex;
-        justify-content: center;
+        align-items: center;
         margin-top: 10vh;
+        flex-direction: column;
+        background-color: rgba(255, 247, 64, 0.25);
+      }
+
+      .tilde {
+        display: flex;
+        flex-direction: column;
       }
     </style>
   </head>
   <body>
+    <audio id="track" src="Verse3.mp3" autoplay></audio>
+
     <div id="center">
-      <span>When&nbsp;</span>
-      <span>I&nbsp;</span>
-      <span>was&nbsp;</span>
-      <span>grow</span><span>ing&nbsp;</span><span>up</span>
+      <div class="text blue">
+        <span>When</span>
+        <span>I</span>
+        <span>was</span>
+        <span>grow</span><span>ing </span><span>up</span>
+      </div>
+      <div class="tilde">
+        <span>~</span>
+        <span>~</span>
+        <span>~</span>
+        <span>~</span>
+        <span>~</span>
+      </div>
+      <div class="text red">
+        <span>I</span>
+        <span>liked</span>
+        <span>col</span><span>lect</span><span>ing</span>
+        <span>stuff</span>
+      </div>
+      <div class="tilde">
+        <span>~</span>
+        <span>~</span>
+        <span>~</span>
+        <span>~</span>
+        <span>~</span>
+      </div>
+      <div class="text blue">
+        <span>I</span>
+        <span>think</span>
+        <span>I'm</span>
+        <span>past</span>
+        <span>that</span>
+        <span>now</span>
+      </div>
+      <div class="tilde">
+        <span>~</span>
+        <span>~</span>
+        <span>~</span>
+        <span>~</span>
+        <span>~</span>
+      </div>
+      <div class="text red">
+        <span>But</span>
+        <span>I</span>
+        <span>still</span>
+        <span>can't</span><br />
+        <span>throw</span>
+        <span>a</span>
+        <span>thing</span>
+        <span>a</span><span>way</span>
+      </div>
+      <div class="tilde">
+        <span>~</span>
+        <span>~</span>
+        <span>~</span>
+      </div>
+      <div class="text blue">
+        <span>In</span>
+        <span>pla</span><span>stic</span> <span>bo</span><span>xes,</span>
+      </div>
+      <br />
+      <div class="text red">
+        <span>un</span><span>der</span> <span>beds</span>
+      </div>
+      <br />
+      <div class="text blue">
+        <span>and</span>
+        <span>backs</span>
+        <span>of</span>
+        <span>clo</span><span>sets's</span>
+      </div>
+      <br />
+      <div class="text red">
+        <span>where</span>
+        <span>they</span>
+        <span>stay</span>
+      </div>
     </div>
   </body>
+
+  <script>
+    let count = 1;
+    document.querySelectorAll(".text span").forEach((txt) => {
+      txt.id = count;
+      count++;
+      console.log(txt.innerHTML);
+    });
+
+    window.scrollTo(0, 0);
+
+    const audio = document.getElementById("track");
+
+    const OFFSET = 0.0; // in ms
+
+    function setColor(id) {
+      if (
+        document.getElementById(id).parentElement.classList.contains("blue")
+      ) {
+        document.getElementById(id).style.color = "#0000ef";
+      } else {
+        document.getElementById(id).style.color = "#ff0005";
+      }
+    }
+
+    function scroll(multiplier) {
+      window.scrollBy({
+        top: window.innerHeight * multiplier,
+        left: 0,
+        behavior: "smooth",
+      });
+    }
+
+    const events = [
+      { time: 0 + OFFSET, action: () => scrollTo(0, 0) },
+      { time: 1.997 + OFFSET, action: () => setColor(7) },
+      { time: 2.282 + OFFSET, action: () => setColor(8) },
+      { time: 2.559 + OFFSET, action: () => setColor(9) },
+      { time: 2.846 + OFFSET, action: () => setColor(10) },
+      { time: 2.967 + OFFSET, action: () => setColor(11) },
+      { time: 3.29 + OFFSET, action: () => setColor(12) },
+      { time: 4.017 + OFFSET, action: () => setColor(13) },
+      { time: 4.305 + OFFSET, action: () => setColor(14) },
+      { time: 4.548 + OFFSET, action: () => setColor(15) },
+      { time: 4.832 + OFFSET, action: () => setColor(16) },
+      { time: 4.953 + OFFSET, action: () => setColor(17) },
+      { time: 5.237 + OFFSET, action: () => setColor(18) },
+      { time: 5.848 + OFFSET, action: () => setColor(19) },
+      { time: 6.011 + OFFSET, action: () => setColor(20) },
+      { time: 6.295 + OFFSET, action: () => setColor(21) },
+      { time: 6.538 + OFFSET, action: () => setColor(22) },
+    ];
+
+    /*
+    Timestamp: 6.781 index.html:206:17
+    Timestamp: 7.061 index.html:206:17
+    Timestamp: 7.142 index.html:206:17
+    Timestamp: 7.425 index.html:206:17
+    Timestamp: 7.547 index.html:206:17
+    Timestamp: 7.991 index.html:206:17
+    Timestamp: 8.234 index.html:206:17
+    Timestamp: 8.477 index.html:206:17
+    Timestamp: 8.630 index.html:206:17
+    Timestamp: 8.913 index.html:206:17
+    Timestamp: 9.075 index.html:206:17
+    Timestamp: 9.439 index.html:206:17
+    Timestamp: 9.600 index.html:206:17
+    Timestamp: 9.923 index.html:206:17
+    Timestamp: 10.076 index.html:206:17
+    Timestamp: 10.399 index.html:206:17
+    Timestamp: 10.560 index.html:206:17
+    Timestamp: 10.883 index.html:206:17
+    Timestamp: 11.044 index.html:206:17
+    Timestamp: 11.367 index.html:206:17
+    Timestamp: 11.529 index.html:206:17
+
+    ​*/
+
+    let index = 0;
+
+    function sync() {
+      const t = audio.currentTime;
+
+      while (index < events.length && t >= events[index].time) {
+        events[index].action();
+        index++;
+      }
+
+      requestAnimationFrame(sync);
+    }
+
+    // TIMESTAMP CAPTURE
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        console.log("Timestamp:", audio.currentTime.toFixed(3));
+      }
+    });
+
+    sync();
+  </script>
 </html>
