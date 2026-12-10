@@ -10,6 +10,13 @@
         align-items: center;
         color: #d0ccc7;
         text-align: center;
+        font-size: 2.5vh;
+        flex-direction: column;
+      }
+
+      #top {
+        display: flex;
+        flex-direction: row;
       }
 
       #center {
@@ -21,7 +28,7 @@
         height: 100vh;
         display: flex;
         align-items: center;
-        margin-top: 10vh;
+        margin-top: 2vh;
         flex-direction: column;
         background-color: rgba(255, 247, 64, 0.25);
       }
@@ -34,6 +41,13 @@
   </head>
   <body>
     <audio id="track" src="Verse3.mp3" autoplay></audio>
+
+    <div id="top">
+      <img src="T.gif" />
+      <img src="E.gif" />
+      <img src="T.gif" />
+      <img src="O.gif" />
+    </div>
 
     <div id="center">
       <div class="text blue">
@@ -149,7 +163,21 @@
     }
 
     const events = [
+      /*
+Timestamp: 0.162 index.html:256:17
+Timestamp: 0.446 index.html:256:17
+Timestamp: 0.690 index.html:256:17
+Timestamp: 0.893 index.html:256:17
+Timestamp: 1.015 index.html:256:17
+Timestamp: 1.339
+    ​*/
       { time: 0 + OFFSET, action: () => scrollTo(0, 0) },
+      { time: 0.162 + OFFSET, action: () => setColor(1) },
+      { time: 0.446 + OFFSET, action: () => setColor(2) },
+      { time: 0.69 + OFFSET, action: () => setColor(3) },
+      { time: 0.893 + OFFSET, action: () => setColor(4) },
+      { time: 1.015 + OFFSET, action: () => setColor(5) },
+      { time: 1.339 + OFFSET, action: () => setColor(6) },
       { time: 1.997 + OFFSET, action: () => setColor(7) },
       { time: 2.282 + OFFSET, action: () => setColor(8) },
       { time: 2.559 + OFFSET, action: () => setColor(9) },
@@ -166,32 +194,28 @@
       { time: 6.011 + OFFSET, action: () => setColor(20) },
       { time: 6.295 + OFFSET, action: () => setColor(21) },
       { time: 6.538 + OFFSET, action: () => setColor(22) },
+      { time: 6.781 + OFFSET, action: () => setColor(23) },
+      { time: 7.061 + OFFSET, action: () => setColor(24) },
+      { time: 7.142 + OFFSET, action: () => setColor(25) },
+      { time: 7.425 + OFFSET, action: () => setColor(26) },
+      { time: 7.547 + OFFSET, action: () => setColor(27) },
+      { time: 7.991 + OFFSET, action: () => setColor(28) },
+      { time: 8.234 + OFFSET, action: () => setColor(29) },
+      { time: 8.477 + OFFSET, action: () => setColor(30) },
+      { time: 8.63 + OFFSET, action: () => setColor(31) },
+      { time: 8.913 + OFFSET, action: () => setColor(32) },
+      { time: 9.075 + OFFSET, action: () => setColor(33) },
+      { time: 9.439 + OFFSET, action: () => setColor(34) },
+      { time: 9.6 + OFFSET, action: () => setColor(35) },
+      { time: 9.923 + OFFSET, action: () => setColor(36) },
+      { time: 10.076 + OFFSET, action: () => setColor(37) },
+      { time: 10.399 + OFFSET, action: () => setColor(38) },
+      { time: 10.56 + OFFSET, action: () => setColor(39) },
+      { time: 10.883 + OFFSET, action: () => setColor(40) },
+      { time: 11.044 + OFFSET, action: () => setColor(41) },
+      { time: 11.367 + OFFSET, action: () => setColor(42) },
+      { time: 11.529 + OFFSET, action: () => setColor(43) },
     ];
-
-    /*
-    Timestamp: 6.781 index.html:206:17
-    Timestamp: 7.061 index.html:206:17
-    Timestamp: 7.142 index.html:206:17
-    Timestamp: 7.425 index.html:206:17
-    Timestamp: 7.547 index.html:206:17
-    Timestamp: 7.991 index.html:206:17
-    Timestamp: 8.234 index.html:206:17
-    Timestamp: 8.477 index.html:206:17
-    Timestamp: 8.630 index.html:206:17
-    Timestamp: 8.913 index.html:206:17
-    Timestamp: 9.075 index.html:206:17
-    Timestamp: 9.439 index.html:206:17
-    Timestamp: 9.600 index.html:206:17
-    Timestamp: 9.923 index.html:206:17
-    Timestamp: 10.076 index.html:206:17
-    Timestamp: 10.399 index.html:206:17
-    Timestamp: 10.560 index.html:206:17
-    Timestamp: 10.883 index.html:206:17
-    Timestamp: 11.044 index.html:206:17
-    Timestamp: 11.367 index.html:206:17
-    Timestamp: 11.529 index.html:206:17
-
-    ​*/
 
     let index = 0;
 
