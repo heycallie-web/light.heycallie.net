@@ -12,6 +12,9 @@
         text-align: center;
         font-size: 2.5vh;
         flex-direction: column;
+        background-image: url(pixelated.jpg);
+        background-repeat: repeat;
+        background-size: 30vw;
       }
 
       #top {
@@ -25,17 +28,22 @@
         outline-offset: 4px;
         padding: 15px;
         width: 50vw;
-        height: 100vh;
+        min-height: 100vh;
         display: flex;
         align-items: center;
         margin-top: 2vh;
         flex-direction: column;
-        background-color: rgba(255, 247, 64, 0.25);
+        background-color: rgba(255, 251, 171, 0.9);
       }
 
       .tilde {
         display: flex;
         flex-direction: column;
+      }
+
+      .hands img {
+        height: 100px;
+        margin-bottom: 2vh;
       }
     </style>
   </head>
@@ -50,6 +58,22 @@
     </div>
 
     <div id="center">
+      <img
+        src="jackinthebox.gif"
+        style="
+          position: absolute;
+          transform: translateX(-18vw) translateY(18vh);
+          height: 17vh;
+        "
+      />
+      <div class="hands">
+        <img src="rhand.png" />
+        <img src="ghand.png" />
+        <img src="rhand.png" />
+        <img src="ghand.png" />
+        <img src="rhand.png" />
+        <img src="ghand.png" />
+      </div>
       <div class="text blue">
         <span>When</span>
         <span>I</span>
