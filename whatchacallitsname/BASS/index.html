@@ -77,10 +77,7 @@
       }
 
       const events = [
-        {
-          time: 0 + OFFSET,
-          action: () => scrollTo(0, 0),
-        },
+        { time: 0 + OFFSET, action: () => scrollTo(0, 0) },
         {
           time: 1.967 + OFFSET,
           action: () => {
@@ -88,6 +85,12 @@
             document.querySelectorAll(".fish").forEach((fish) => {
               fish.src = "fish-flip-down.gif";
             });
+          },
+        },
+        {
+          time: 4.046 + OFFSET,
+          action: () => {
+            window.location.replace("/whatchacallitsname/verse3");
           },
         },
       ];
