@@ -4,17 +4,23 @@
     <title>The Playroom!</title>
     <link rel="icon" href="" />
     <style>
+      @font-face {
+        font-family: "Comic-Bold";
+        src: url(ComicRelief-Bold.ttf);
+      }
+
       body {
         display: flex;
         justify-content: center;
         align-items: center;
         color: #d0ccc7;
         text-align: center;
-        font-size: 2.5vh;
+        font-size: 3vh;
         flex-direction: column;
         background-image: url(pixelated.jpg);
         background-repeat: repeat;
         background-size: 30vw;
+        font-family: "Comic-Bold";
       }
 
       #top {
@@ -23,7 +29,7 @@
       }
 
       #center {
-        border: 2px solid blue;
+        border: 3px solid blue;
         outline: 5px solid blue;
         outline-offset: 4px;
         padding: 15px;
@@ -64,6 +70,22 @@
           position: absolute;
           transform: translateX(-18vw) translateY(18vh);
           height: 17vh;
+        "
+      />
+      <img
+        src="carousel.gif"
+        style="
+          position: absolute;
+          transform: translateX(18vw) translateY(46vh);
+          height: 13vh;
+        "
+      />
+      <img
+        src="sun.gif"
+        style="
+          position: absolute;
+          transform: translateX(-18vw) translateY(72vh) rotateY(180deg);
+          height: 13vh;
         "
       />
       <div class="hands">
