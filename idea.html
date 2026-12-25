@@ -34,19 +34,20 @@
         if (event.key == "ArrowUp" || event.key == "ArrowDown") {
           let options = Array.from(document.querySelectorAll(".selection"));
           let i = options.findIndex((op) => op.id == "selected");
+          if (
+            (i == 0 && event.key == "ArrowUp") ||
+            (i == 3 && event.key == "ArrowDown")
+          ) {
+            console.log("end");
+            return;
+          }
+
           document.getElementById("selected").removeAttribute("id");
+
           if (event.key == "ArrowUp") {
-            if (i == 0) {
-              return;
-            } else {
-              options[i - 1].id = "selected";
-            }
+            options[i - 1].id = "selected";
           } else {
-            if (i == 3) {
-              return;
-            } else {
-              options[i + 1].id = "selected";
-            }
+            options[i + 1].id = "selected";
           }
         }
       });
