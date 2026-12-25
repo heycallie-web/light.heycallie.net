@@ -3,29 +3,61 @@
   <head>
     <title>UTF-64</title>
     <style>
-      * {
-        border: 1px solid black;
+      @font-face {
+        font-family: "VCR";
+        src: url(assets/fonts/VCR_OSD_MONO_1.001.ttf);
       }
+
       body {
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         min-height: 100vh;
-        background-color: #008080;
+        background-color: #0000aa;
+        color: white;
         overflow: hidden;
         cursor: none;
+        text-transform: uppercase;
+        font-family: "VCR";
+        text-align: center;
+      }
+
+      #content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
       }
 
       #selected {
-        background-color: cyan;
+        color: #0000aa;
+        background-color: white;
+      }
+
+      .selection {
+        width: fit-content;
+        padding: 20px;
+      }
+
+      #story {
+        max-width: 20vw;
+        text-align: left;
       }
     </style>
   </head>
 
   <body>
     <div id="content">
-      <h1>--- MENU ---</h1>
+      <div id="story">
+        <span style="color: #0000aa; background-color: white; padding: 3px"
+          >// 1.00 AM</span
+        >
+        <p>
+          a broken mirror, the shattered glass on the floor. blood and cuts on
+          my hands, the hatred in my veins.
+        </p>
+      </div>
       <p id="selected" class="selection" onclick="alert(0)">// 0.</p>
       <p class="selection" onclick="alert(1)">// 1.</p>
       <p class="selection" onclick="alert(2)">// 2.</p>
@@ -41,7 +73,7 @@
 
         // events for arrow key movement
         if (event.key == "ArrowUp" || event.key == "ArrowDown") {
-          // breaks if index is top / bottom of list
+          // breaks if selection is top / bottom of list
           if (
             (i == 0 && event.key == "ArrowUp") ||
             (i == 3 && event.key == "ArrowDown")
