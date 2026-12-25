@@ -18,12 +18,13 @@
         color: white;
         overflow: hidden;
         cursor: none;
-        text-transform: uppercase;
+        text-transform: lowercase;
         font-family: "VCR";
         text-align: center;
       }
 
-      #content {
+      #content,
+      #choices {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -38,10 +39,11 @@
       .selection {
         width: fit-content;
         padding: 20px;
+        text-align: center;
       }
 
       #story {
-        max-width: 20vw;
+        max-width: 22svw;
         text-align: left;
       }
     </style>
@@ -51,17 +53,25 @@
     <div id="content">
       <div id="story">
         <span style="color: #0000aa; background-color: white; padding: 3px"
-          >// 1.00 AM</span
+          >// ENTER<br
+        /></span>
+        <span style="color: #0000aa; background-color: white; padding: 3px"
+          >// who are you? who are you?</span
         >
         <p>
-          a broken mirror, the shattered glass on the floor. blood and cuts on
-          my hands, the hatred in my veins.
+          <b>you</b> are the blood flowing from your knuckles and the shattered
+          reflection in the broken glass. <b>you</b> are the tears leaving your
+          eyes and the disgust that fills them. <b>you</b> are the wish that
+          wholly consumes you every waking hour, wanting, wanting, wanting, ...
         </p>
       </div>
-      <p id="selected" class="selection" onclick="alert(0)">// 0.</p>
-      <p class="selection" onclick="alert(1)">// 1.</p>
-      <p class="selection" onclick="alert(2)">// 2.</p>
-      <p class="selection" onclick="alert(3)">// 3.</p>
+      <div id="choices">
+        <p id="selected" class="selection" onclick="a()">
+          this isn't <i>me</i>.
+        </p>
+        <p class="selection" onclick="b()"><i>this</i> isn't me.</p>
+        <p class="selection" onclick="zxt()">...</p>
+      </div>
     </div>
     <script>
       document.addEventListener("keydown", (event) => {
@@ -76,7 +86,7 @@
           // breaks if selection is top / bottom of list
           if (
             (i == 0 && event.key == "ArrowUp") ||
-            (i == 3 && event.key == "ArrowDown")
+            (i == options.length - 1 && event.key == "ArrowDown")
           ) {
             return;
           }
@@ -96,8 +106,28 @@
         }
       });
 
-      function one() {
-        alert("one");
+      function a() {
+        document.getElementById("story").innerHTML =
+          "<p>you take a deep breath.</p>";
+
+        document.getElementById("choices").innerHTML =
+          "<p id='selected' class='selection' onclick='()'>...</p>";
+      }
+
+      function b() {
+        document.getElementById("story").innerHTML =
+          "<p>but it's never enough for you, is it?</p>";
+
+        document.getElementById("choices").innerHTML =
+          "<p id='selected' class='selection' onclick='c()'>...</p>";
+      }
+
+      function c() {
+        document.getElementById("story").innerHTML =
+          "<p>everything everyone's done for you... all the compliments, the confidence they've given you. what has that come out to?</p>";
+
+        document.getElementById("choices").innerHTML =
+          "<p id='selected' class='selection' onclick='zxo()'>...</p>";
       }
     </script>
   </body>
