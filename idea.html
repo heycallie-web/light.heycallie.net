@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <title>UTF-64</title>
+    <style>
+      * {
+        border: 1px solid black;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: #008080;
+      }
+
+      #selected {
+        background-color: cyan;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="content">
+      <h1>--- MENU ---</h1>
+      <p class="selection">// Choose one.</p>
+      <p class="selection">// 1.</p>
+      <p class="selection">// 2.</p>
+      <p id="selected" class="selection">// 3.</p>
+    </div>
+    <script>
+      document.addEventListener("keydown", (event) => {
+        if (event.key == "ArrowUp" || event.key == "ArrowDown") {
+          let options = Array.from(document.querySelectorAll(".selection"));
+          let i = options.findIndex((op) => op.id == "selected");
+          document.getElementById("selected").removeAttribute("id");
+          if (event.key == "ArrowUp") {
+            if (i == 0) {
+              return;
+            } else {
+              options[i - 1].id = "selected";
+            }
+          } else {
+            if (i == 3) {
+              return;
+            } else {
+              options[i + 1].id = "selected";
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
