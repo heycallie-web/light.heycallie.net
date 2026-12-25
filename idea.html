@@ -13,6 +13,8 @@
         align-items: center;
         min-height: 100vh;
         background-color: #008080;
+        overflow: hidden;
+        cursor: none;
       }
 
       #selected {
@@ -24,33 +26,47 @@
   <body>
     <div id="content">
       <h1>--- MENU ---</h1>
-      <p class="selection">// Choose one.</p>
-      <p class="selection">// 1.</p>
-      <p class="selection">// 2.</p>
-      <p id="selected" class="selection">// 3.</p>
+      <p id="selected" class="selection" onclick="alert(0)">// 0.</p>
+      <p class="selection" onclick="alert(1)">// 1.</p>
+      <p class="selection" onclick="alert(2)">// 2.</p>
+      <p class="selection" onclick="alert(3)">// 3.</p>
     </div>
     <script>
       document.addEventListener("keydown", (event) => {
+        // turns all selections into an array
+        let options = Array.from(document.querySelectorAll(".selection"));
+
+        // gets index of the selected element in the array
+        let i = options.findIndex((op) => op.id == "selected");
+
+        // events for arrow key movement
         if (event.key == "ArrowUp" || event.key == "ArrowDown") {
-          let options = Array.from(document.querySelectorAll(".selection"));
-          let i = options.findIndex((op) => op.id == "selected");
+          // breaks if index is top / bottom of list
           if (
             (i == 0 && event.key == "ArrowUp") ||
             (i == 3 && event.key == "ArrowDown")
           ) {
-            console.log("end");
             return;
           }
 
+          // changes highlight up / down
           document.getElementById("selected").removeAttribute("id");
-
           if (event.key == "ArrowUp") {
             options[i - 1].id = "selected";
           } else {
             options[i + 1].id = "selected";
           }
         }
+
+        // events for enter selection
+        if (event.key == "Enter") {
+          options[i].click();
+        }
       });
+
+      function one() {
+        alert("one");
+      }
     </script>
   </body>
 </html>
