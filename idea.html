@@ -17,10 +17,10 @@
         background-color: #0000aa;
         color: white;
         overflow: hidden;
-        cursor: none;
-        text-transform: lowercase;
+        cursor: none !important;
         font-family: "VCR";
         text-align: center;
+        user-select: none;
       }
 
       #content,
@@ -46,17 +46,28 @@
         max-width: 22vw;
         text-align: left;
       }
+
+      li {
+        margin-bottom: 10px;
+      }
+
+      .pointer-lock {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        cursor: none;
+        background: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
     </style>
   </head>
 
   <body>
+    <div class="pointer-lock" aria-hidden="true"></div>
     <div id="content">
       <div id="text"></div>
-      <div id="choices">
-        <p id="selected" class="selection">this isn't <i>me</i>.</p>
-        <p class="selection"><i>this</i> isn't me.</p>
-        <p class="selection">...</p>
-      </div>
+      <div id="choices"></div>
     </div>
     <script>
       document.addEventListener("keydown", (event) => {
@@ -110,6 +121,9 @@
             break;
           case story.deny4:
             document.body.style.backgroundColor = "#000047";
+            break;
+          case story.return:
+            window.location.replace("https://online.heycallie.net");
             break;
         }
 
