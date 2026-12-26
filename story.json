@@ -1,18 +1,39 @@
 {
   "start": {
-    "story": "<p><b>you</b> are the blood flowing from your knuckles and the shattered reflection in the broken glass. <b>you</b> are the tears leaving your eyes and the disgust that fills them. <b>you</b> are the wish that wholly consumes you every waking hour, wanting, wanting, wanting, ...</p>",
+    "text": "<span style='color: #0000aa; background-color: white; padding: 3px'>// ENTER<br/></span><span style='color: #0000aa; background-color: white; padding: 3px'>// who are you? who are you?</span><p><b>you</b> are the blood flowing from your knuckles and the shattered reflection in the broken glass. <b>you</b> are the tears leaving your eyes and the disgust that fills them. <b>you</b> are the wish that wholly consumes you every waking hour, wanting, wanting, wanting, ...</p>",
     "choices": [
       { "label": "this isn't <i>me</i>.", "next": "accept" },
       { "label": "<i>this</i> isn't me.", "next": "deny" },
       { "label": "...", "next": "start" }
     ]
   },
+
   "accept": {
-    "story": "<p>you take a deep breath.</p>",
-    "choices": { "label": "...", "next": "place" }
+    "text": "<p>you take a deep breath.</p>",
+    "choices": [{ "label": "...", "next": "accept2" }]
   },
+
+  "accept2": {
+    "text": "<p>your therapist told you how to deal with this.</p>",
+    "choices": [{ "label": "...", "next": "accept2" }]
+  },
+
   "deny": {
-    "story": "<p>but it's never enough for you, is it?</p>",
-    "choices": { "label": "...", "next": "place" }
+    "text": "<p>but it's never enough for you, is it?</p>",
+    "choices": [{ "label": "...", "next": "deny2" }]
+  },
+
+  "deny2": {
+    "text": "<p>everything that everyone's done for you. the emotional support, the financial aid...</p>",
+    "choices": [{ "label": "...", "next": "deny3" }]
+  },
+
+  "deny3": {
+    "text": "<p>it didn't change anything in that miserable world of yours.</p>",
+    "choices": [{ "label": "...", "next": "deny3" }]
+  },
+
+  "credits": {
+    "text": "greatly inspired by milk inside a bag of milk"
   }
 }

@@ -42,8 +42,8 @@
         text-align: center;
       }
 
-      #story {
-        max-width: 22svw;
+      #text {
+        max-width: 22vw;
         text-align: left;
       }
     </style>
@@ -51,26 +51,11 @@
 
   <body>
     <div id="content">
-      <div id="story">
-        <span style="color: #0000aa; background-color: white; padding: 3px"
-          >// ENTER<br
-        /></span>
-        <span style="color: #0000aa; background-color: white; padding: 3px"
-          >// who are you? who are you?</span
-        >
-        <p>
-          <b>you</b> are the blood flowing from your knuckles and the shattered
-          reflection in the broken glass. <b>you</b> are the tears leaving your
-          eyes and the disgust that fills them. <b>you</b> are the wish that
-          wholly consumes you every waking hour, wanting, wanting, wanting, ...
-        </p>
-      </div>
+      <div id="text"></div>
       <div id="choices">
-        <p id="selected" class="selection" onclick="a()">
-          this isn't <i>me</i>.
-        </p>
-        <p class="selection" onclick="b()"><i>this</i> isn't me.</p>
-        <p class="selection" onclick="zxt()">...</p>
+        <p id="selected" class="selection">this isn't <i>me</i>.</p>
+        <p class="selection"><i>this</i> isn't me.</p>
+        <p class="selection">...</p>
       </div>
     </div>
     <script>
@@ -106,29 +91,36 @@
         }
       });
 
-      function a() {
-        document.getElementById("story").innerHTML =
-          "<p>you take a deep breath.</p>";
+      const storyEl = document.getElementById("text");
+      const choiceEl = document.getElementById("choices");
+      let story; // full json
+      let scene; // each scene
 
-        document.getElementById("choices").innerHTML =
-          "<p id='selected' class='selection' onclick='()'>...</p>";
+      async function init() {
+        const response = await fetch("story.json");
+        story = await response.json();
+        scene = story.start;
+        renderScene();
       }
 
-      function b() {
-        document.getElementById("story").innerHTML =
-          "<p>but it's never enough for you, is it?</p>";
+      function renderScene() {
+        storyEl.innerHTML = scene.text;
+        choiceEl.innerHTML = "";
 
-        document.getElementById("choices").innerHTML =
-          "<p id='selected' class='selection' onclick='c()'>...</p>";
+        scene.choices.forEach((choice, i) => {
+          const el = document.createElement("div");
+          el.className = "selection";
+          if (i === 0) el.id = "selected";
+          el.innerHTML = choice.label;
+          el.addEventListener("click", () => {
+            scene = story[choice.next];
+            renderScene();
+          });
+          choiceEl.appendChild(el);
+        });
       }
 
-      function c() {
-        document.getElementById("story").innerHTML =
-          "<p>everything everyone's done for you... all the compliments, the confidence they've given you. what has that come out to?</p>";
-
-        document.getElementById("choices").innerHTML =
-          "<p id='selected' class='selection' onclick='zxo()'>...</p>";
-      }
+      init();
     </script>
   </body>
 </html>
