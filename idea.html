@@ -104,6 +104,15 @@
       }
 
       function renderScene() {
+        switch (scene) {
+          case story.deny2:
+            document.body.style.backgroundColor = "#000075";
+            break;
+          case story.deny4:
+            document.body.style.backgroundColor = "#000047";
+            break;
+        }
+
         storyEl.innerHTML = scene.text;
         choiceEl.innerHTML = "";
 

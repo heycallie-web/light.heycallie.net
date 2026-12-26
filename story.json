@@ -19,18 +19,23 @@
   },
 
   "deny": {
-    "text": "<p>but it's never enough for you, is it?</p>",
-    "choices": [{ "label": "...", "next": "deny2" }]
+    "text": "<p>the shattered glass reflects a visage that does not belong to you. for whatever reason, however, you cannot get rid of it. a voice from inside your head tells you things you don't want to hear.</p>",
+    "choices": [{ "label": "listen", "next": "deny2" }]
   },
 
   "deny2": {
-    "text": "<p>everything that everyone's done for you. the emotional support, the financial aid...</p>",
+    "text": "<p>'it's never enough for you, is it?' the voice is saying.</p>",
     "choices": [{ "label": "...", "next": "deny3" }]
   },
 
   "deny3": {
-    "text": "<p>it didn't change anything in that miserable world of yours.</p>",
-    "choices": [{ "label": "...", "next": "deny3" }]
+    "text": "<p>'everything they've done for you.'</p>",
+    "choices": [{ "label": "...", "next": "deny4" }]
+  },
+
+  "deny4": {
+    "text": "<p></p>",
+    "choices": [{ "label": "...", "next": "deny5" }]
   },
 
   "credits": {
