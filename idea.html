@@ -45,6 +45,12 @@
       #text {
         max-width: 22vw;
         text-align: left;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #text * {
+        width: fit-content;
       }
 
       li {
@@ -59,6 +65,13 @@
         background: transparent;
         user-select: none;
         -webkit-user-select: none;
+      }
+
+      img {
+        display: block;
+        height: 20vh;
+        align-self: center;
+        margin-bottom: 2vh;
       }
     </style>
   </head>
