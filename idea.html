@@ -36,6 +36,17 @@
         background-color: white;
       }
 
+      .memory {
+        text-decoration: underline;
+        color: yellow;
+        font-weight: bold;
+      }
+
+      .memory#selected {
+        color: purple;
+        background-color: yellow;
+      }
+
       .selection {
         width: fit-content;
         padding: 20px;
@@ -72,17 +83,63 @@
         height: 20vh;
         align-self: center;
         margin-bottom: 2vh;
+        margin-top: 2vh;
+      }
+
+      #items {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        text-align: left;
+        margin: 1vw;
+      }
+
+      #items .item {
+        padding: 5px;
+        margin-top: 5px;
+        text-decoration: underline;
+      }
+
+      .header {
+        color: #0000aa;
+        background-color: white;
+        padding: 3px;
+      }
+
+      p {
+        margin-top: 0;
       }
     </style>
   </head>
 
   <body>
     <div class="pointer-lock" aria-hidden="true"></div>
+    <div id="items">
+      <span
+        style="
+          color: #0000aa;
+          background-color: white;
+          display: block;
+          width: fit-content;
+          padding: 5px;
+        "
+        >Memories:</span
+      >
+    </div>
     <div id="content">
       <div id="text"></div>
       <div id="choices"></div>
     </div>
     <script>
+      const storyEl = document.getElementById("text");
+      const choiceEl = document.getElementById("choices");
+      const itemsEl = document.getElementById("items");
+      const selectionIndicator = document.createElement("span");
+      selectionIndicator.textContent = "> ";
+
+      let story; // full json
+      let scene; // each scene
+
       document.addEventListener("keydown", (event) => {
         // turns all selections into an array
         let options = Array.from(document.querySelectorAll(".selection"));
@@ -103,9 +160,13 @@
           // changes highlight up / down
           document.getElementById("selected").removeAttribute("id");
           if (event.key == "ArrowUp") {
+            selectionIndicator.remove();
             options[i - 1].id = "selected";
+            document.getElementById("selected").prepend(selectionIndicator);
           } else {
+            selectionIndicator.remove();
             options[i + 1].id = "selected";
+            document.getElementById("selected").prepend(selectionIndicator);
           }
         }
 
@@ -114,11 +175,6 @@
           options[i].click();
         }
       });
-
-      const storyEl = document.getElementById("text");
-      const choiceEl = document.getElementById("choices");
-      let story; // full json
-      let scene; // each scene
 
       async function init() {
         const response = await fetch("story.json");
@@ -143,9 +199,19 @@
         storyEl.innerHTML = scene.text;
         choiceEl.innerHTML = "";
 
+        if (scene.giveItem && !itemsEl.textContent.includes(scene.giveItem)) {
+          const el = document.createElement("div");
+          el.className = "item";
+          el.innerHTML = scene.giveItem;
+          itemsEl.appendChild(el);
+        }
+
         scene.choices.forEach((choice, i) => {
           const el = document.createElement("div");
           el.className = "selection";
+          if (choice.type == "memory") {
+            el.classList.add("memory");
+          }
           if (i === 0) el.id = "selected";
           el.innerHTML = choice.label;
           el.addEventListener("click", () => {
@@ -154,6 +220,7 @@
           });
           choiceEl.appendChild(el);
         });
+        document.getElementById("selected").prepend(selectionIndicator);
       }
 
       init();
