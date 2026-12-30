@@ -1,6 +1,8 @@
 {
   "start": {
-    "text": "<span class='header'>// ENTER<br /></span><span class='header'>// MORNING, I</span><img src='assets/images/sun.png'><p>you suddenly wake in a broken body that you can't remember inhabiting. you're in a bedroom you don't recognize, either.</p>",
+    "text": "<span class='header'>// ENTER<br /></span><span class='header'>// MORNING, I</span><img src='assets/images/sun.png'><p>you suddenly wake in a broken body that you can't remember inhabiting. you're in a bedroom you don't recognize, either. you feel groggy and lightheaded</p>",
+    "signal": "dayOne",
+    "signalText": "<h1>MORNING, I</h1><q>Returning hate for hate multiplies hate, adding deeper darkness to a night already devoid of stars. Darkness cannot drive out darkness; only light can do that. Hate cannot drive out hate; only love can do that.</q><br>- Martin Luther King, Jr.",
     "choices": [
       { "label": "remember", "next": "remember" },
       { "label": "observe", "next": "observe" }
@@ -8,7 +10,7 @@
   },
 
   "remember": {
-    "text": "<p>nothing comes out of that but a sudden awareness of a pain in the back of your head.",
+    "text": "<p>nothing comes out of trying to remember where you are or who you are, except a sudden awareness of pain in the back of your head.",
     "choices": [
       { "label": "feel it", "next": "feel" },
       { "label": "do not", "next": "start" }
@@ -16,11 +18,14 @@
   },
 
   "feel": {
-    "text": "<p>you feel the back of your head. a cut stings, and leftover blood clings to your hand as you pull away.</p>",
-    "choices": [
-      { "label": "observe", "next": "observe" },
-      { "label": "memory", "next": "observe", "type": "memory" }
-    ]
+    "text": "<p>you feel the back of your head. a cut stings, and leftover blood clings to your hand as you pull away. the sensation of the blood, however, reminds you of something.</p>",
+    "choices": [{ "label": "memory", "next": "memory1", "signal": "memory" }]
+  },
+
+  "memory1": {
+    "text": "<p>a sharp memory finds its way back to your brain. skin giving way to metal and holding your wrist with warm, red blood leaking out from between your fingers. it seems like, in the past, you had a hatred of yourself that you couldn't shake.<br><br>[ <i>you've gained a memory fragment!</i> ]</p>",
+    "choices": [{ "label": "observe your space", "next": "observe" }],
+    "giveItem": "Fragment of Harm"
   },
 
   "observe": {

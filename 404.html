@@ -6,24 +6,51 @@
     <title>Not Found!!</title>
     <link href="style.css" rel="stylesheet" type="text/css" media="all" />
     <style>
-      h1,
-      p {
+      @font-face {
+        font-family: "VCR";
+        src: url(assets/fonts/VCR_OSD_MONO_1.001.ttf);
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        min-height: 100vh;
+        overflow: hidden;
         text-align: center;
+        background-color: #0000aa;
+        color: white;
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      a {
+        text-decoration: underline;
+        font-size: 1.5vw;
+        color: white;
+      }
+
+      a:hover {
+        color: cyan;
+      }
+
+      h1 {
+        font-size: 3vw;
+      }
+
+      img {
+        height: 3vw;
       }
     </style>
   </head>
   <body>
     <h1>
-      page not found
-      <img
-        src="https://nukocities.neocities.org/nuko/react/cat28.gif"
-        height="30px"
-      />
+      404 - Page Not Found
+      <img src="https://nukocities.neocities.org/nuko/react/cat28.gif" />
     </h1>
-    <p>whoops!!! whatever you're looking for doesn't exist!!</p>
     <p>
-      <a href="https://light.heycallie.net/"><button>go home</button></a> or
-      <button onclick="history.back()">go back</button>
+      <a href="https://light.heycallie.net/">Homepage</a><br />
+      <a onclick="history.back()">Return</a>
     </p>
   </body>
 </html>
