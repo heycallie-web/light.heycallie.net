@@ -1,0 +1,139 @@
+@font-face {
+  font-family: "VCR";
+  src: url(/assets/fonts/VCR_OSD_MONO_1.001.ttf);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #0000aa;
+  color: white;
+  overflow: hidden;
+  cursor: none !important;
+  font-family: "VCR";
+  text-align: center;
+  user-select: none;
+  letter-spacing: -0.5px;
+}
+
+#menu span {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+#content,
+#choices {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#selected {
+  color: #0000aa;
+  background-color: white;
+}
+
+.memory {
+  text-decoration: underline;
+  color: #00ffff;
+  font-weight: bold;
+}
+
+.memory#selected {
+  color: #0000aa;
+  background-color: #00ffff;
+}
+
+.selection {
+  width: fit-content;
+  padding: 20px;
+  text-align: center;
+  text-transform: lowercase;
+}
+
+#text {
+  max-width: 24vw;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+#text * {
+  width: fit-content;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+#pointer-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  cursor: none;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  cursor: none;
+  background-color: #0000aa;
+  user-select: none;
+  -webkit-user-select: none;
+  color: white;
+  padding-left: 10vw;
+  padding-right: 10vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1s ease-in-out;
+}
+
+img {
+  display: block;
+  height: 20vh;
+  align-self: center;
+  margin-bottom: 2vh;
+  margin-top: 2vh;
+}
+
+#items {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  text-align: left;
+  margin: 1vw;
+}
+
+#items .item {
+  padding: 5px;
+  margin-top: 10px;
+  text-decoration: underline;
+}
+
+.header {
+  color: #0000aa;
+  background-color: white;
+  padding: 3px;
+}
+
+p {
+  margin-top: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.blinker {
+  opacity: 100;
+}

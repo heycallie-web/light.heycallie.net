@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="icon" href="assets/images/aimlogo.png" />
+    <title>Incremental</title>
+    <style>
+      body {
+        min-height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #stats {
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        padding: 1vh;
+      }
+
+      #buyGenerator {
+        margin-top: 10vh;
+        border: 2px solid black;
+        padding: 1vh;
+        cursor: pointer;
+        user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stats">Gold:</div>
+    <div id="buyGenerator" onclick="buyGenerator()">
+      Buy Generator<br /><span id="numGoldGenPrice"></span><br /><span
+        id="numGoldGen"
+      ></span>
+    </div>
+    <script>
+      var gold = 10;
+      var numGoldGen = 0;
+      var numGoldGenPrice = 10;
+
+      const stats = document.getElementById("stats");
+      function updateStats() {
+        stats.innerHTML = "Gold: " + gold;
+        document.getElementById("numGoldGen").innerHTML =
+          "Generators: " + numGoldGen;
+        document.getElementById("numGoldGenPrice").innerHTML =
+          "Cost: " + numGoldGenPrice;
+      }
+
+      function buyGenerator() {
+        if (gold >= numGoldGenPrice) {
+          numGoldGen++;
+          gold -= numGoldGenPrice;
+          numGoldGenPrice = (numGoldGenPrice * 1.1).toFixed(0);
+          updateStats();
+        } else {
+          alert("You don't have enough money!");
+        }
+      }
+
+      function incrementGold() {
+        gold += 1 * numGoldGen;
+      }
+
+      setInterval(() => {
+        incrementGold();
+        updateStats();
+      }, 1000);
+
+      updateStats();
+    </script>
+  </body>
+</html>
