@@ -2,6 +2,7 @@
 <html>
   <head>
     <title>UTF-64</title>
+    <link rel="icon" href="assets/images/sun.png" />
     <style>
       @font-face {
         font-family: "VCR";
@@ -22,6 +23,11 @@
         text-align: center;
         user-select: none;
         letter-spacing: -0.5px;
+      }
+
+      #menu span {
+        display: inline-block;
+        margin-top: 10px;
       }
 
       #content,
@@ -85,13 +91,17 @@
         inset: 0;
         z-index: 1;
         cursor: none;
-        background-color: cyan;
+        background-color: #0000aa;
         user-select: none;
         -webkit-user-select: none;
-        color: black;
+        color: white;
         padding-left: 10vw;
         padding-right: 10vw;
-        padding-top: 10vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 1s ease-in-out;
       }
 
       img {
@@ -129,6 +139,10 @@
       .hidden {
         display: none !important;
       }
+
+      .blinker {
+        opacity: 100;
+      }
     </style>
   </head>
 
@@ -157,12 +171,29 @@
       const itemsEl = document.getElementById("items");
       const menuEl = document.getElementById("menu");
       const selectionIndicator = document.createElement("span");
+      const arrIntroPlayed = [];
+
       selectionIndicator.textContent = "> ";
 
       let story; // full json
       let scene; // each scene
 
+      setInterval(() => {
+        document.querySelector(".blinker").style.opacity = 0;
+        setTimeout(() => {
+          document.querySelector(".blinker").style.opacity = 100;
+        }, 500);
+      }, 1000);
+
       document.addEventListener("keydown", (event) => {
+        if (!menuEl.classList.contains("hidden")) {
+          setTimeout(() => {
+            menuEl.classList.add("hidden");
+          }, 1000);
+          menuEl.style.opacity = 0;
+          return;
+        }
+
         // turns all selections into an array
         let options = Array.from(document.querySelectorAll(".selection"));
 
@@ -228,14 +259,10 @@
           itemsEl.appendChild(el);
         }
 
-        if (scene.signal) {
+        if (scene.signal && !arrIntroPlayed.includes(scene.signal)) {
           menuEl.classList.remove("hidden");
           menuEl.innerHTML = scene.signalText;
-        }
-
-        switch (scene.signal) {
-          case "dayOne":
-            break;
+          arrIntroPlayed.push("dayOne");
         }
 
         scene.choices.forEach((choice, i) => {

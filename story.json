@@ -1,8 +1,8 @@
 {
   "start": {
-    "text": "<span class='header'>// ENTER<br /></span><span class='header'>// MORNING, I</span><img src='assets/images/sun.png'><p>you suddenly wake in a broken body that you can't remember inhabiting. you're in a bedroom you don't recognize, either. you feel groggy and lightheaded</p>",
+    "text": "<span class='header'>// ENTER<br /></span><img src='assets/images/sun.png'><p>you suddenly wake in a broken body that you can't remember inhabiting. you're in a bedroom you don't recognize, either. you feel groggy and lightheaded</p>",
     "signal": "dayOne",
-    "signalText": "<h1>MORNING, I</h1><q>Returning hate for hate multiplies hate, adding deeper darkness to a night already devoid of stars. Darkness cannot drive out darkness; only light can do that. Hate cannot drive out hate; only love can do that.</q><br>- Martin Luther King, Jr.",
+    "signalText": "<h1>MORNING, I</h1><q>Returning hate for hate multiplies hate, adding deeper darkness to a night already devoid of stars. Darkness cannot drive out darkness; only light can do that. Hate cannot drive out hate; only love can do that.</q><br><span>- Martin Luther King, Jr.</span><span>Up/Down Arrow to navigate.<br>Enter to select.<br>Press any key to begin.</span><span class='blinker'>_</span>",
     "choices": [
       { "label": "remember", "next": "remember" },
       { "label": "observe", "next": "observe" }
