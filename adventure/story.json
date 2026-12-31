@@ -34,17 +34,8 @@
   },
 
   "observe2": {
-    "text": "<p>you step closer towards the mirror. the person you see looking back is not one you've ever seen before.</p>",
+    "text": "<p>you step closer towards the mirror. the person you see looking back is not one you've ever seen before. they&mdash; you&mdash; have shaggy brown hair that reaches just barely to your shoulders. your face is covered in acne, and there's a beginning of a mustache lining the top of your lip. a dark shirt stained with red around the back of the neck,, </p>",
     "choices": [{ "label": "...", "next": "observe2" }]
-  },
-
-  "start-duplicate": {
-    "text": "<span style='color: #0000aa; background-color: white; padding: 3px'>// ENTER<br /></span><span style='color: #0000aa; background-color: white; padding: 3px'>// who are you? who are you?</span><p><b>you</b> are the blood flowing from your knuckles and the shattered reflection in the broken glass. <b>you</b> are the tears leaving your eyes and the disgust that fills them. <b>you</b> are the wish that wholly consumes you every waking hour, wanting, wanting, wanting, ...</p>",
-    "choices": [
-      { "label": "this isn't <i>me</i>.", "next": "accept" },
-      { "label": "<i>this</i> isn't me.", "next": "deny" },
-      { "label": "...", "next": "credits" }
-    ]
   },
 
   "accept": {
